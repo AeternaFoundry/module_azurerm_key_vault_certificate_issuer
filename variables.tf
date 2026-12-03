@@ -37,6 +37,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.key_vault_certificate_issuers : (
+        can(regex("^[0-9a-zA-Z-]+$", v.name))
+      )
+    ])
+    error_message = "[from validate.CertificateIssuerName: must match ^[0-9a-zA-Z-]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.key_vault_certificate_issuers : (
         contains(["DigiCert", "GlobalSign", "OneCertV2-PrivateCA", "OneCertV2-PublicCA", "SslAdminV2"], v.provider_name)
       )
     ])
@@ -50,6 +58,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
