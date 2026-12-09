@@ -22,5 +22,15 @@ resource "azurerm_key_vault_certificate_issuer" "key_vault_certificate_issuers" 
       phone         = admin.value.phone
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

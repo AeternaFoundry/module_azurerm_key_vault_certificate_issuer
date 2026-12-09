@@ -9,13 +9,18 @@ Optional:
     - account_id
     - org_id
     - password
-    - password_key_vault_id (alternative to password - read from Key Vault instead)
-    - password_key_vault_secret_name (alternative to password - read from Key Vault instead)
+    - password_key_vault_id (with password_key_vault_secret_name, reads password from Key Vault instead)
+    - password_key_vault_secret_name (with password_key_vault_id, reads password from Key Vault instead)
     - admin (block):
         - email_address (required)
         - first_name (optional)
         - last_name (optional)
         - phone (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -33,6 +38,12 @@ EOT
       last_name     = optional(string)
       phone         = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
