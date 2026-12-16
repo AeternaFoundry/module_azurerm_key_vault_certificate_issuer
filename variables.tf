@@ -48,6 +48,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.key_vault_certificate_issuers : (
+        (v.password_key_vault_id == null) == (v.password_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both password_key_vault_id and password_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.key_vault_certificate_issuers : (
         can(regex("^[0-9a-zA-Z-]+$", v.name))
       )
     ])
@@ -59,7 +67,7 @@ EOT
         contains(["DigiCert", "GlobalSign", "OneCertV2-PrivateCA", "OneCertV2-PublicCA", "SslAdminV2"], v.provider_name)
       )
     ])
-    error_message = "must be one of: DigiCert, GlobalSign, OneCertV2-PrivateCA, OneCertV2-PublicCA, SslAdminV2"
+    error_message = "must be one of: \"DigiCert\", \"GlobalSign\", \"OneCertV2-PrivateCA\", \"OneCertV2-PublicCA\", \"SslAdminV2\""
   }
   validation {
     condition = alltrue([
